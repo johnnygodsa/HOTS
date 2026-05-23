@@ -5,3 +5,7 @@ __pycache__/
 build/
 dist/
 target/
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+OLD VERSION/

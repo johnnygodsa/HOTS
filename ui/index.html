@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HOTS Modern</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="left">
+        <div class="toolbar">
+          <button id="lang-tw" class="on">繁中</button>
+          <button id="lang-cn">简中</button>
+          <input id="search" placeholder="搜尋英雄" />
+        </div>
+        <div class="filters">
+          <select id="tier-mode">
+            <option value="">全部</option>
+            <option value="tier_general">綜合</option>
+            <option value="tier_master">排名</option>
+            <option value="tier_aram">單中</option>
+            <option value="tier_quick_match">快速</option>
+          </select>
+          <select id="role-filter"><option value="">全部職責</option></select>
+          <select id="fr-filter"><option value="">全部系列</option></select>
+        </div>
+        <div id="heroes" class="heroes"></div>
+      </aside>
+      <main class="right" id="detail">請先選擇英雄</main>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
