@@ -1,49 +1,36 @@
-# HOTS 新版使用者簡易說明
+# HOTS Modern Rust 使用說明
 
-## 這是什麼
-`HOTS-main` 是一個新版《暴雪英霸（Heroes of the Storm）》英雄資訊工具，重點在於：
-- 更現代化的資料結構與執行流程
-- 可直接使用本地英雄資料與天賦對照資料
-- 保留可重用資源（圖片、字型、三語天賦資料）
+## 專案內容
+這個版本已改為 Rust，並移除原本 Python 程式碼。
+保留內容以 Rust 執行與資料資源為主：
+- Rust 原始碼：`src/`
+- 專案設定：`Cargo.toml`, `Cargo.lock`
+- 英雄與天賦資料：
+  - `hots_heroes_data_zh-tw.json`
+  - `hots_heroes_data_zh-cn.json`
+  - `hots_CN.json`
+  - `hots_trilingual_talents.json`
+- 圖片資源：`heroes-images-master/`（已清除未使用圖片）
 
-## 新版特色
-1. 單一主程式：以 `hots_modern.py` 為核心。
-2. 一鍵執行：可用 `run_hots_modern.bat` 直接啟動。
-3. 可打包：可用 `build_modern_bundle.bat` 建立發佈檔。
-4. 多語資料可用：
-   - `hots_heroes_data_zh-cn.json`
-   - `hots_heroes_data_zh-tw.json`
-   - `hots_heroes_data_en.json`
-5. 天賦三語對照：`hots_trilingual_talents.json` 可作為專有名詞對照來源。
-6. 圖片資源完整：`heroes-images-master/` 可直接供顯示使用。
+## 執行（開發模式）
+```powershell
+cargo run
+```
 
-## 目錄重點
-- `hots_modern.py`：新版主程式。
-- `run_hots_modern.bat`：啟動新版。
-- `build_modern_bundle.bat`：打包新版。
-- `dist/`：打包輸出（如已建立）。
-- `heroes-images-master/`：英雄與技能圖片資源。
-- `tools/`：新版相關工具腳本。
+## 編譯（Release）
+```powershell
+cargo build --release
+```
 
-## 快速開始
-1. 安裝依賴：
-   ```powershell
-   py -m pip install -r requirements.txt
-   ```
-2. 啟動程式：
-   ```powershell
-   .\run_hots_modern.bat
-   ```
-3. 若需打包：
-   ```powershell
-   .\build_modern_bundle.bat
-   ```
+編譯完成後執行檔位置：
+- `target\release\hots-modern-rust.exe`
 
-## 資料說明
-- 英雄資料以 JSON 檔提供，方便後續維護或二次開發。
-- 天賦與技能專有名詞建議優先以 `hots_trilingual_talents.json` 對齊。
-- 若要更新中文描述，可在不破壞專有名詞一致性的前提下更新各語系 JSON。
+## 目前功能
+- 繁中 / 簡中切換
+- 英雄搜尋與清單瀏覽
+- 顯示攻略中的優缺點、概述/技巧
+- 顯示推薦流派與天賦層級資訊
 
-## 注意事項
-- 若你要重新產生或覆蓋語系資料，建議先備份現有 JSON。
-- 打包前請先確認本地 Python 與依賴版本可正常執行 `hots_modern.py`。
+## 備註
+- 這是 Rust 版本的 MVP GUI，資料來源直接使用現有 JSON。
+- 若要進一步補齊舊版所有互動細節（例如浮動疊窗等），可在此基礎持續擴充。
