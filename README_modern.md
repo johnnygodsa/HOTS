@@ -13,7 +13,6 @@
 - 重寫文字清理，移除 HOTS 資料中的 `<c>`, `<n/>`, `~~0.04~~` 等標記與中英混排多餘空白。
 - 重新規劃 GUI：主畫面是英雄牆與篩選列，詳情頁集中顯示概述、優缺點、技巧與推薦流派。
 - 點擊流派會產生可拖曳、可調透明度/大小/背景/邊框的浮窗。
-- 支援繁中、簡中、英文即時切換；簡中攻略讀取 `hots_heroes_data_zh-cn.json`，英文攻略讀取 `hots_heroes_data_en.json`。
-- 英文攻略資料可用 `py tools\scrape_icy_veins_en.py` 從 Icy Veins 重新產生，英雄/職責/天賦名稱與天賦說明仍以 `hots_trilingual_talents.json` 為準。
+- 支援繁中、簡中即時切換；簡中攻略讀取 `hots_heroes_data_zh-cn.json`。
 
 原本的 `hots_overlay.py` 保留不動，可以作為舊版比較或回退。

@@ -70,7 +70,6 @@ def main():
         "hots_trilingual_talents.json",
         "hots_heroes_data_zh-tw.json",
         "hots_heroes_data_zh-cn.json",
-        "hots_heroes_data_en.json",
     ]:
         src = ROOT / name
         if src.exists():

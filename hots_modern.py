@@ -43,7 +43,6 @@ DEFAULT_LANG = "zh-tw"
 LANG_OPTIONS = [
     ("zh-tw", "繁中"),
     ("zh-cn", "简中"),
-    ("en", "EN"),
 ]
 
 if getattr(sys, "frozen", False):
@@ -57,17 +56,14 @@ TALENT_JSON = os.path.join(BASE_DIR, "hots_trilingual_talents.json")
 DATA_JSONS = {
     "zh-tw": os.path.join(BASE_DIR, "hots_heroes_data_zh-tw.json"),
     "zh-cn": os.path.join(BASE_DIR, "hots_heroes_data_zh-cn.json"),
-    "en": os.path.join(BASE_DIR, "hots_heroes_data_en.json"),
 }
 FONT_FILES = {
     "zh-tw": r"C:\WINDOWS\Fonts\msjh.ttc",
     "zh-cn": r"C:\WINDOWS\Fonts\msyh.ttc",
-    "en": r"C:\WINDOWS\Fonts\bahnschrift.ttf",
 }
 FONT_FAMILIES = {
     "zh-tw": "Microsoft JhengHei UI",
     "zh-cn": "Microsoft YaHei UI",
-    "en": "Bahnschrift",
 }
 
 APP_W, APP_H = 1220, 790
@@ -820,8 +816,6 @@ class HotsModern(QMainWindow):
     def _font_stack(self):
         if self.lang == "zh-cn":
             return "'Microsoft YaHei UI', 'Microsoft JhengHei UI', sans-serif"
-        if self.lang == "en":
-            return "'Bahnschrift', 'Microsoft JhengHei UI', 'Microsoft YaHei UI', sans-serif"
         return "'Microsoft JhengHei UI', 'Microsoft YaHei UI', sans-serif"
 
     def _t(self, key, **kwargs):
@@ -1471,7 +1465,7 @@ class HotsModern(QMainWindow):
             row = QHBoxLayout()
             row.setSpacing(8)
             lvl = QLabel(self._level_label(tier.get("level", "")))
-            lvl.setFixedWidth(72 if self.lang == "en" else 64)
+            lvl.setFixedWidth(64)
             lvl.setAlignment(Qt.AlignmentFlag.AlignCenter)
             lvl.setStyleSheet(
                 f"background-color: {SURFACE_3}; color: {TEXT}; border-radius: 5px; "
@@ -1528,8 +1522,6 @@ class HotsModern(QMainWindow):
     def _level_label(self, value):
         match = re.search(r"\d+", clean_text(value))
         num = match.group(0) if match else clean_text(value)
-        if self.lang == "en":
-            return f"Level {num}"
         if self.lang == "zh-cn":
             return f"等级 {num}"
         return f"等級 {num}"
