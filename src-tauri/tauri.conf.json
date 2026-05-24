@@ -18,6 +18,21 @@
         "width": 1366,
         "height": 860,
         "resizable": true
+      },
+      {
+        "label": "overlay",
+        "title": "流派浮窗",
+        "url": "overlay.html",
+        "width": 460,
+        "height": 520,
+        "resizable": true,
+        "decorations": false,
+        "transparent": true,
+        "backgroundColor": "#00000000",
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false
       }
     ]
   },

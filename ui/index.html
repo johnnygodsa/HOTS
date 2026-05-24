@@ -9,37 +9,66 @@
   <body>
     <div class="app">
       <section id="page-select" class="page on">
-        <div class="toolbar">
-          <button id="lang-tw" class="on">繁中</button>
-          <button id="lang-cn">简中</button>
-          <input id="search" placeholder="搜尋英雄" />
-        </div>
-        <div class="filters">
-          <select id="tier-mode">
-            <option value="">全部</option>
-            <option value="tier_general">綜合</option>
-            <option value="tier_master">排名</option>
-            <option value="tier_aram">單中</option>
-            <option value="tier_quick_match">快速</option>
-          </select>
-          <select id="role-filter"><option value="">全部職責</option></select>
-          <select id="fr-filter"><option value="">全部系列</option></select>
-        </div>
+        <header class="hero-shell">
+          <div>
+            <h1>風暴英雄天賦速查</h1>
+            <p class="subtitle">快速搜尋英雄、查看流派，點擊流派可叫出可拖拽浮窗。</p>
+          </div>
+          <div class="top-actions">
+            <button id="lang-tw" class="on">繁中</button>
+            <button id="lang-cn">简中</button>
+            <input id="search" placeholder="搜尋英雄、英文名、職責或系列" />
+          </div>
+        </header>
+
+        <section class="control-panel">
+          <div class="filter-group">
+            <div id="role-filters" class="chips role-chips"></div>
+          </div>
+          <div class="filter-row">
+            <div class="filter-group">
+              <span class="filter-title">熱門排序</span>
+              <div id="tier-filters" class="chips tier-chips"></div>
+            </div>
+            <div class="filter-group franchise-group">
+              <span class="filter-title">系列</span>
+              <div id="fr-filters" class="chips franchise-chips"></div>
+            </div>
+          </div>
+        </section>
+
+        <div id="result-count" class="result-count"></div>
         <div id="heroes" class="heroes"></div>
       </section>
 
       <section id="page-detail" class="page">
         <div class="detail-top">
           <button id="back-btn">← 返回英雄列表</button>
-          <div class="detail-head">
-            <img id="detail-portrait" class="detail-portrait" alt="hero portrait" />
-            <div>
-              <h1 id="detail-name"></h1>
-              <div id="detail-meta" class="small"></div>
-            </div>
+          <div class="detail-tools">
+            <button id="detail-lang-tw">繁中</button>
+            <button id="detail-lang-cn">简中</button>
           </div>
         </div>
-        <main class="right" id="detail"></main>
+        <main class="detail-layout">
+          <aside class="detail-sidebar">
+            <section class="profile-card">
+              <img id="detail-portrait" class="detail-portrait" alt="hero portrait" />
+              <div>
+                <h2 id="detail-name"></h2>
+                <div id="detail-meta" class="small"></div>
+              </div>
+            </section>
+            <section class="side-block">
+              <h3 class="good">優勢</h3>
+              <div id="detail-strengths"></div>
+            </section>
+            <section class="side-block">
+              <h3 class="bad">劣勢</h3>
+              <div id="detail-weaknesses"></div>
+            </section>
+          </aside>
+          <section class="detail-main" id="detail"></section>
+        </main>
       </section>
     </div>
     <script type="module" src="./app.js"></script>
