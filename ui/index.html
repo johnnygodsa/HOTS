@@ -8,7 +8,7 @@
   </head>
   <body>
     <div class="app">
-      <aside class="left">
+      <section id="page-select" class="page on">
         <div class="toolbar">
           <button id="lang-tw" class="on">繁中</button>
           <button id="lang-cn">简中</button>
@@ -26,8 +26,21 @@
           <select id="fr-filter"><option value="">全部系列</option></select>
         </div>
         <div id="heroes" class="heroes"></div>
-      </aside>
-      <main class="right" id="detail">請先選擇英雄</main>
+      </section>
+
+      <section id="page-detail" class="page">
+        <div class="detail-top">
+          <button id="back-btn">← 返回英雄列表</button>
+          <div class="detail-head">
+            <img id="detail-portrait" class="detail-portrait" alt="hero portrait" />
+            <div>
+              <h1 id="detail-name"></h1>
+              <div id="detail-meta" class="small"></div>
+            </div>
+          </div>
+        </div>
+        <main class="right" id="detail"></main>
+      </section>
     </div>
     <script type="module" src="./app.js"></script>
   </body>
